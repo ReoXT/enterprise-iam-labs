@@ -2,6 +2,8 @@
 
 Simulated quarterly User Access Review (UAR) workbook covering **40 accounts** across Finance, HR, IT, and Unassigned services.
 
+**[View the Q4 2026 User Access Review Workbook (Google Sheets, Read-Only)](https://docs.google.com/spreadsheets/d/1-JdxX3U4h6UtLugqcKaqIp6khP32pMpjJgmS9JIbec0/edit?usp=sharing)**
+
 ## Key Findings Summary
 - **Total Accounts Reviewed:** 40 (35 FTE, 4 Contractor, 1 Service/Orphan)
 - **Clean (No Issues):** 33 (82.5%)
