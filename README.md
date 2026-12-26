@@ -6,7 +6,7 @@ Hands-on Identity and Access Management (IAM) labs built in a fictional remote-f
 
 ## Lab Index
 
-| Project | Platform | Status |
+| Project | Platform |
 | :--- | :--- | :--- |
 | [1. Entra ID Directory Foundation](#1-entra-id-directory-foundation) | Microsoft Entra ID Free |
 | [2. Manual Joiner-Mover-Leaver (JML) and Audit Logs](#2-manual-joiner-mover-leaver-jml-and-audit-logs) | Microsoft Entra ID Free |
