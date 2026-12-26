@@ -9,7 +9,7 @@ Hands-on Identity & Access Management (IAM) portfolio built in a fictional remot
 | Project | Platform | Status |
 | :--- | :--- | :--- |
 | [01 — Entra ID Directory Foundation](#01--entra-id-directory-foundation) | Microsoft Entra ID Free | Complete |
-| 02 — Manual Joiner-Mover-Leaver (JML) & Audit Logs | Microsoft Entra ID Free | Planned |
+| 02 — Manual Joiner-Mover-Leaver (JML) & Audit Logs | Microsoft Entra ID Free | Complete |
 | 03 — SAML/OIDC SSO App Integration | Microsoft Entra ID Free | Planned |
 
 ---
@@ -61,6 +61,44 @@ Enabled **Security Defaults** for tenant-wide MFA enforcement and blocking legac
 
 ---
 
+## 02 — Manual Joiner-Mover-Leaver (JML) & Audit Logs
+
+Simulated the full employee identity lifecycle inside **Microsoft Entra ID Free** without paid Dynamic Groups or HRIS-driven provisioning—proving manual ticket-based governance, least-privilege transitions, live lockout testing, and verifiable audit evidence.
+
+* **Before → After Directory State:** `38` total accounts (`37` fictional users + `1` admin) → `39` total accounts (`38` enabled, `1` disabled contractor).
+* **`SG-Dept-Finance` Count Change:** `11` members → `10` members (`+1` Joiner, `-1` Mover, `-1` Leaver).
+
+### 1. Joiner — Onboarding With Least Privilege (`KST-041`)
+Created new hire **`Sade Ogunyemi`** (`Billing Specialist`, Finance, `Full-Time`, Manager: `Priya Patel`, `Remote - Lagos Hub`). Assigned only **`SG-Dept-Finance`** and **`SG-App-NetSuite`**, intentionally excluding **`SG-App-Payroll`** since billing staff do not process payroll.
+
+*(Left: Properties / Job information | Right: Assigned Groups)*
+![Sade Ogunyemi Joiner Proof](02-entra-jml-lifecycle/images/01_joiner_sade_groups.jpg)
+
+### 2. Mover — Finance → HR Transfer (Zero Privilege Creep)
+Transferred **`Chinedu Bello`** from `Junior Accountant` (`Finance`) to `People Operations Specialist` (`HR`, Manager: `Ngozi Eze`). Updated his **Properties**, removed Finance access (**`SG-Dept-Finance`** and **`SG-App-NetSuite`**, where assigned), and added HR access (**`SG-Dept-HR`** and **`SG-App-BambooHR`**) to prevent stale mover access and Segregation of Duties conflicts.
+
+*(Left: Updated Properties | Right: Updated Groups)*
+![Chinedu Bello Mover Proof](02-entra-jml-lifecycle/images/02_mover_chinedu_hr.jpg)
+
+### 3. Leaver — Safe Contractor Offboarding & Access Verification (`KST-013`)
+Simulated early contract completion for **`Omar Farooq`** (`ERP Implementation (Contractor)`, Finance). **Rather than immediately pressing *Delete user***—which breaks ownership links and complicates investigations—I followed a controlled offboarding sequence:
+
+1. **Revoked active sessions** (*Revoke sessions*) to invalidate existing browser and app refresh tokens immediately.
+2. **Disabled the account** (unchecked *Account enabled* under **Properties → Settings**) to block future logins while preserving the user record and historical audit trail.
+3. **Removed all group memberships** so zero residual access entitlements remain.
+4. **Confirmed zero admin roles** remained assigned under **Assigned roles**.
+5. **Tested sign-in lockout** in a private/Incognito browser session to confirm Entra ID actively blocks Omar's login end-to-end instead of relying on manual configuration alone.
+
+*(Panels: Disabled Account Settings | Empty Groups Tab | Live Blocked Sign-In Verification)*
+![Omar Farooq Leaver and Lockout Proof](02-entra-jml-lifecycle/images/03_leaver_omar_disabled.jpg)
+
+### 4. Audit Log Evidence (7-Day Free-Tier Retention)
+Captured Entra ID **Audit logs** providing independent, timestamped proof of every directory change performed above—account creation, profile updates, session revocation, account disablement, and group add/remove events. *(Live sign-in rejections are logged separately under Sign-in logs, so the blocked login test is included directly in Section 3.)*
+
+![Entra ID JML Audit Logs](02-entra-jml-lifecycle/images/04_jml_audit_logs.jpg)
+
+* **Production Upgrade Note:** On Entra ID P1/P2, replace manual group swaps with **Dynamic Groups** driven by HRIS attributes (`user.department`, `user.employeeType`), use **Lifecycle Workflows** for automated contractor expiration, and forward Audit logs to a SIEM / Log Analytics workspace beyond the 7-day free-tier retention window.
+  
 ### Free-Tier Boundaries & Next Improvements
 * **Features intentionally deferred (require P1/P2):** Dynamic groups, dynamic/scoped Administrative Units, Conditional Access policies, Self-Service Password Reset (SSPR), group-based Enterprise App assignments, PIM, and automated Access Reviews.
 * **Next production upgrades:** Replace initial password handoffs with time-limited **Temporary Access Passes (TAP)**, scope helpdesk/user admin rights inside **Administrative Units** once P1 licensing is available, and implement **Just-in-Time (JIT)** elevation via **PIM**.
