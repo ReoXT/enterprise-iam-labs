@@ -10,7 +10,7 @@ Hands-on Identity and Access Management (IAM) labs built in a fictional remote-f
 | :--- | :--- | :--- |
 | [01. Entra ID Directory Foundation](#01-entra-id-directory-foundation) | Microsoft Entra ID Free | Complete |
 | [02. Manual Joiner-Mover-Leaver (JML) and Audit Logs](#02-manual-joiner-mover-leaver-jml-and-audit-logs) | Microsoft Entra ID Free | Complete |
-| 03. SAML/OIDC SSO App Integration | Microsoft Entra ID Free | Planned |
+| 03. SAML/OIDC SSO App Integration | Microsoft Entra ID Free | Complete |
 
 ---
 
@@ -98,6 +98,36 @@ Captured the Entra ID **Audit logs** showing timestamped records for the new use
 ![Entra ID JML Audit Logs](02-entra-jml-lifecycle/images/04_jml_audit_logs.jpg)
 
 ---
+
+## 03. OIDC Single Sign-On (SSO) App Integration
+
+Connected a custom web application to **Microsoft Entra ID Free** using OpenID Connect (OIDC) to test federated sign-in, strict user assignment, and unauthorized access blocking without relying on paid SaaS SSO plans.
+
+*(Why OIDC instead of SAML: third-party SaaS apps like Slack, Atlassian, and Zoho usually lock SAML SSO behind paid plans or short free trials. Entra ID Free itself supports SSO, so I used OIDC with Microsoft's free `jwt.io` token viewer as the relying party. It's free, does not expire, and shows the decoded ID token claims directly after sign-in.)*
+
+### 1. App Registration and Access Boundary
+1. **Registered the app:** Under **Entra ID > App registrations > New registration**, created **`Kestrel-OIDC-SSO-Portal`** as a single-tenant app (`Accounts in this organizational directory only`) so external Microsoft accounts cannot sign in. Set the Web Redirect URI to `https://jwt.io`.
+2. **Enabled ID tokens:** Under **Authentication**, checked **ID tokens (used for implicit and hybrid flows)** and saved. Kept the `Application (client) ID` and `Directory (tenant) ID` in a local note for testing and out of this repo.
+3. **Declared API permissions and granted admin consent:** Under **API permissions > Add a permission > Microsoft Graph > Delegated permissions**, added **`openid`**, **`profile`**, and **`email`**, then clicked **Grant admin consent for Kestrel Logistics Ltd.** I make a point of doing this properly rather than skipping past it: explicitly listing the scopes keeps documentation clear and enforces least privilege (anyone auditing the app can see the exact data it requests), and granting admin consent removes unexpected consent prompts for assigned users while showing the app was formally approved.
+4. **Locked down access on the Enterprise App:** Opened **Entra ID > Enterprise applications > All applications > Kestrel-OIDC-SSO-Portal > Properties** and switched **Assignment required?** to **Yes** so unapproved staff are blocked by default.
+5. **Assigned users directly:** Because group-based Enterprise App assignments require Entra ID P1, under **Users and groups > Add user/group** I assigned **Aisha Lawal** (IT) and **Samuel Ade** (IT) individually and left **Sade Ogunyemi** (Finance) unassigned to test least privilege later on.
+
+*(Panels: App Authentication / ID Tokens | API Permissions with Admin Consent | Assignment Required Enabled | Directly Assigned Users)*
+![OIDC App Setup and User Assignments](03-entra-oidc-sso/images/01_sso_app_setup.jpg)
+
+### 2. Live SSO Tests: Allowed vs. Blocked User
+Grabbed the **OAuth 2.0 authorization endpoint (v2)** from the app's **Overview > Endpoints** page in Entra ID and followed `jwt.io` test redirect flow using my `client_id` and the `openid profile email` scopes:
+
+- **Allowed user (`Aisha Lawal`):** Authenticated through Entra ID and landed on `jwt.io` with a live decoded ID token containing her user claims (`name`, `preferred_username`, and tenant/token metadata). The raw JWT string and sensitive identifiers are redacted in the screenshot.
+- **Unassigned user (`Sade Ogunyemi`):** Entered valid directory credentials, but Entra ID rejected access with **`AADSTS50105`** because she is not assigned to the application.
+
+*(Left: Decoded OIDC Token on jwt.io | Right: AADSTS50105 Blocked Sign-In)*
+![OIDC Token and Blocked Access Test](03-entra-oidc-sso/images/02_sso_token_and_blocked_user.jpg)
+
+### 3. Sign-In Log Verification
+Waited a few minutes after running both tests, then opened **Entra ID > Monitoring & health > Sign-in logs** to confirm both outcomes were recorded properly: `Success` for Aisha Lawal and `Failure` (error code `50105`) for Sade Ogunyemi.
+
+![SSO Sign-In Logs](03-entra-oidc-sso/images/03_sso_signin_logs.jpg)
 
 ## Free-Tier Limits
 
