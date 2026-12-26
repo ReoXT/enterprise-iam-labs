@@ -10,7 +10,7 @@ Hands-on Identity and Access Management (IAM) labs built in a fictional remote-f
 | :--- | :--- | :--- |
 | [01. Entra ID Directory Foundation](#01-entra-id-directory-foundation) | Microsoft Entra ID Free | Complete |
 | [02. Manual Joiner-Mover-Leaver (JML) and Audit Logs](#02-manual-joiner-mover-leaver-jml-and-audit-logs) | Microsoft Entra ID Free | Complete |
-| 03. OIDC Single Sign-On (SSO) App Integration](#03-oidc-single-sign-on-sso-app-integration) | Microsoft Entra ID Free | Complete |
+| [03. OIDC Single Sign-On (SSO) App Integration](#03-oidc-single-sign-on-sso-app-integration) | Microsoft Entra ID Free | Complete |
 
 ---
 
