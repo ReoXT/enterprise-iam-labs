@@ -71,13 +71,13 @@ Walked through a full Joiner, Mover, and Leaver cycle inside Microsoft Entra ID 
 ### 1. Joiner: Onboarding With Least Privilege (`KST-041`)
 Created a new account for **Sade Ogunyemi** (Billing Specialist, Finance, Full-Time, Manager: `Priya Patel`, Remote - Lagos Hub). Assigned only `SG-Dept-Finance` and `SG-App-NetSuite`. Left `SG-App-Payroll` out on purpose since billing staff do not process payroll.
 
-*(Left: Properties / Job information | Right: Assigned Groups)*
+*(Top: Properties / Job information | Bottom: Assigned Groups)*
 ![Sade Ogunyemi Joiner Proof](02-entra-jml-lifecycle/images/01_joiner_sade_groups.jpg)
 
 ### 2. Mover: Finance to HR Transfer
 Moved **Chinedu Bello** from Junior Accountant (Finance) to People Operations Specialist (HR, Manager: `Ngozi Eze`). Updated his job title, department, and manager under Properties, removed his Finance access (`SG-Dept-Finance`, and `SG-App-NetSuite` where assigned), and added `SG-Dept-HR` and `SG-App-BambooHR`. This keeps leftover Finance access from carrying over into HR and maintains Segregation of Duties.
 
-*(Left: Updated Properties | Right: Updated Groups)*
+*(Top: Updated Properties | Bottom: Updated Groups)*
 ![Chinedu Bello Mover Proof](02-entra-jml-lifecycle/images/02_mover_chinedu_hr.jpg)
 
 ### 3. Leaver: Contractor Offboarding (`KST-013`)
