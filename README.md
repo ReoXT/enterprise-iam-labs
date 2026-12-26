@@ -8,13 +8,14 @@ Hands-on Identity and Access Management (IAM) labs built in a fictional remote-f
 
 | Project | Platform | Status |
 | :--- | :--- | :--- |
-| [01. Entra ID Directory Foundation](#01-entra-id-directory-foundation) | Microsoft Entra ID Free | Complete |
-| [02. Manual Joiner-Mover-Leaver (JML) and Audit Logs](#02-manual-joiner-mover-leaver-jml-and-audit-logs) | Microsoft Entra ID Free | Complete |
-| [03. OIDC Single Sign-On (SSO) App Integration](#03-oidc-single-sign-on-sso-app-integration) | Microsoft Entra ID Free | Complete |
+| [1. Entra ID Directory Foundation](#1-entra-id-directory-foundation) | Microsoft Entra ID Free |
+| [2. Manual Joiner-Mover-Leaver (JML) and Audit Logs](#2-manual-joiner-mover-leaver-jml-and-audit-logs) | Microsoft Entra ID Free |
+| [3. OIDC Single Sign-On (SSO) App Integration](#3-oidc-single-sign-on-sso-app-integration) | Microsoft Entra ID Free |
+| [4. Q4 2026 User Access Review](#4-q4-2026-user-access-review) | Excel / Google Sheets (Simulated) |
 
 ---
 
-## 01. Entra ID Directory Foundation
+## 1. Entra ID Directory Foundation
 
 - **Environment:** Microsoft Entra ID Free (38 total accounts: 37 fictional users across Finance [11], HR [11], and IT [15], including 2 active contractors, plus 1 tenant admin).
 - **Locations:** Remote-first across Lagos (`NG`), London (`GB`), Dublin (`IE`), Berlin (`DE`), and Amsterdam (`NL`).
@@ -26,7 +27,7 @@ Set up the **Kestrel Logistics Ltd.** directory on Microsoft Entra ID Free and r
 - **Verified:** Free license tier, 38 total users, 8 security groups, and 0 connected apps or devices.
 - **Why it matters:** Establishes a clean inventory and keeps the tenant admin account separate from regular staff accounts.
 
-![Entra ID Tenant Overview](01-entra-directory-foundation/images/01_tenant_overview.jpg)
+![Entra ID Tenant Overview](1.%20Entra%20ID%20Directory%20Foundation/images/01_tenant_overview.jpg)
 
 ### 2. Directory Schema and User Attributes
 Bulk-imported 37 fictional users using Microsoft's `Account enabled (true/false)` CSV template with `Job title`, `Department`, `Office location`, `City`, `Country/region`, and `Usage location` filled in. Personal mobile phone fields were left blank. Added `Employee ID`, `Employee type`, and `Manager` to department heads and active contractors:
@@ -34,7 +35,7 @@ Bulk-imported 37 fictional users using Microsoft's `Account enabled (true/false)
 - **Department Heads (Full-Time):** `Amina Yusuf` (`KST-001`, Finance Director), `Ngozi Eze` (`KST-014`, Head of People), `Samuel Ade` (`KST-025`, IT Director)
 - **Active Contractors (Contractor):** `Omar Farooq` (`KST-013`, Finance), `Segun Bakare` (`KST-034`, IT)
 
-![All Users Directory](01-entra-directory-foundation/images/02_all_users_directory.jpg)
+![All Users Directory](1.%20Entra%20ID%20Directory%20Foundation/images/02_all_users_directory.jpg)
 
 ### 3. Security Groups (8 Total)
 Created 8 assigned security groups to separate team membership from app access:
@@ -42,11 +43,11 @@ Created 8 assigned security groups to separate team membership from app access:
 - **Department Groups (3):** `SG-Dept-Finance`, `SG-Dept-HR`, `SG-Dept-IT`
 - **Application Groups (5):** `SG-App-BambooHR`, `SG-App-GitHub`, `SG-App-NetSuite`, `SG-App-Payroll`, `SG-App-Zendesk`
 
-![Security Groups Overview](01-entra-directory-foundation/images/03_security_groups.jpg)
+![Security Groups Overview](1.%20Entra%20ID%20Directory%20Foundation/images/03_security_groups.jpg)
 
 Checked `SG-Dept-Finance` directly to confirm all 11 members belong to Finance (including contractor `Omar Farooq`), with nobody from HR or IT mixed in.
 
-![SG-Dept-Finance Group Members](01-entra-directory-foundation/images/04_group_members_proof.jpg)
+![SG-Dept-Finance Group Members](1.%20Entra%20ID%20Directory%20Foundation/images/04_group_members_proof.jpg)
 
 ### 4. Least-Privilege Roles and Security Defaults
 Kept the main tenant admin as the only Global Administrator and assigned 3 scoped built-in roles (directory scope) based on actual job duties:
@@ -57,11 +58,11 @@ Kept the main tenant admin as the only Global Administrator and assigned 3 scope
 
 Turned on **Security Defaults** to enforce MFA and block legacy authentication on the Free tier.
 
-![Least-Privilege Role Assignments and Security Defaults](01-entra-directory-foundation/images/05_least_privilege_and_mfa.jpg)
+![Least-Privilege Role Assignments and Security Defaults](1.%20Entra%20ID%20Directory%20Foundation/images/05_least_privilege_and_mfa.jpg)
 
 ---
 
-## 02. Manual Joiner-Mover-Leaver (JML) and Audit Logs
+## 2. Manual Joiner-Mover-Leaver (JML) and Audit Logs
 
 Walked through a full Joiner, Mover, and Leaver cycle inside Microsoft Entra ID Free. Because Dynamic Groups and HRIS automation require paid licenses, every step was done manually and verified through the directory state, a live sign-in test, and the audit logs.
 
@@ -72,13 +73,13 @@ Walked through a full Joiner, Mover, and Leaver cycle inside Microsoft Entra ID 
 Created a new account for **Sade Ogunyemi** (Billing Specialist, Finance, Full-Time, Manager: `Priya Patel`, Remote - Lagos Hub). Assigned only `SG-Dept-Finance` and `SG-App-NetSuite`. Left `SG-App-Payroll` out on purpose since billing staff do not process payroll.
 
 *(Top: Properties / Job information | Bottom: Assigned Groups)*
-![Sade Ogunyemi Joiner Proof](02-entra-jml-lifecycle/images/01_joiner_sade_groups.jpg)
+![Sade Ogunyemi Joiner Proof](2.%20JML%20Lifecycle%20and%20Audit%20Logs/images/01_joiner_sade_groups.jpg)
 
 ### 2. Mover: Finance to HR Transfer
 Moved **Chinedu Bello** from Junior Accountant (Finance) to People Operations Specialist (HR, Manager: `Ngozi Eze`). Updated his job title, department, and manager under Properties, removed his Finance access (`SG-Dept-Finance`, and `SG-App-NetSuite` where assigned), and added `SG-Dept-HR` and `SG-App-BambooHR`. This keeps leftover Finance access from carrying over into HR and maintains Segregation of Duties.
 
 *(Top: Updated Properties | Bottom: Updated Groups)*
-![Chinedu Bello Mover Proof](02-entra-jml-lifecycle/images/02_mover_chinedu_hr.jpg)
+![Chinedu Bello Mover Proof](2.%20JML%20Lifecycle%20and%20Audit%20Logs/images/02_mover_chinedu_hr.jpg)
 
 ### 3. Leaver: Contractor Offboarding (`KST-013`)
 Simulated an early contract end for **Omar Farooq** (ERP Implementation Contractor, Finance). Instead of hitting Delete user (which wipes history and can break ownership links), I went through a standard offboarding checklist:
@@ -90,16 +91,16 @@ Simulated an early contract end for **Omar Farooq** (ERP Implementation Contract
 5. Tried signing into his account in an Incognito window to confirm Entra ID actively blocked access.
 
 *(Panels: Disabled Account Settings | Empty Groups Tab | Blocked Sign-In Test)*
-![Omar Farooq Leaver and Lockout Proof](02-entra-jml-lifecycle/images/03_leaver_omar_disabled.jpg)
+![Omar Farooq Leaver and Lockout Proof](2.%20JML%20Lifecycle%20and%20Audit%20Logs/images/03_leaver_omar_disabled.jpg)
 
 ### 4. Audit Logs (7-Day Free Retention)
 Captured the Entra ID **Audit logs** showing timestamped records for the new user creation, attribute edits, session revocation, account disablement, and group updates. Failed login attempts go to Sign-in logs rather than Audit logs, which is why the blocked login screenshot is included in Section 3 above.
 
-![Entra ID JML Audit Logs](02-entra-jml-lifecycle/images/04_jml_audit_logs.jpg)
+![Entra ID JML Audit Logs](2.%20JML%20Lifecycle%20and%20Audit%20Logs/images/04_jml_audit_logs.jpg)
 
 ---
 
-## 03. OIDC Single Sign-On (SSO) App Integration
+## 3. OIDC Single Sign-On (SSO) App Integration
 
 Connected a custom web application to **Microsoft Entra ID Free** using OpenID Connect (OIDC) to test federated sign-in, strict user assignment, and unauthorized access blocking without relying on paid SaaS SSO plans.
 
@@ -113,7 +114,7 @@ Connected a custom web application to **Microsoft Entra ID Free** using OpenID C
 5. **Assigned users directly:** Because group-based Enterprise App assignments require Entra ID P1, under **Users and groups > Add user/group** I assigned **Aisha Lawal** (IT) and **Samuel Ade** (IT) individually and left **Sade Ogunyemi** (Finance) unassigned to test least privilege later on.
 
 *(Panels: App Authentication / ID Tokens | API Permissions with Admin Consent | Assignment Required Enabled | Directly Assigned Users)*
-![OIDC App Setup and User Assignments](03-entra-oidc-sso/images/01_sso_app_setup.jpg)
+![OIDC App Setup and User Assignments](3.%20OIDC%20SSO%20App%20Integration/images/01_sso_app_setup.jpg)
 
 ### 2. Live SSO Tests: Allowed vs. Blocked User
 Grabbed the **OAuth 2.0 authorization endpoint (v2)** from the app's **Overview > Endpoints** page in Entra ID and followed `jwt.io` test redirect flow using my `client_id` and the `openid profile email` scopes:
@@ -122,12 +123,42 @@ Grabbed the **OAuth 2.0 authorization endpoint (v2)** from the app's **Overview 
 - **Unassigned user (`Sade Ogunyemi`):** Entered valid directory credentials, but Entra ID rejected access with **`AADSTS50105`** because she is not assigned to the application.
 
 *(Left: Decoded OIDC Token on jwt.io | Right: AADSTS50105 Blocked Sign-In)*
-![OIDC Token and Blocked Access Test](03-entra-oidc-sso/images/02_sso_token_and_blocked_user.jpg)
+![OIDC Token and Blocked Access Test](3.%20OIDC%20SSO%20App%20Integration/images/02_sso_token_and_blocked_user.jpg)
 
 ### 3. Sign-In Log Verification
 Waited a few minutes after running both tests, then opened **Entra ID > Monitoring & health > Sign-in logs** to confirm both outcomes were recorded properly: `Success` for Aisha Lawal and `Failure` (error code `50105`) for Sade Ogunyemi.
 
-![SSO Sign-In Logs](03-entra-oidc-sso/images/03_sso_signin_logs.jpg)
+![SSO Sign-In Logs](3.%20OIDC%20SSO%20App%20Integration/images/03_sso_signin_logs.jpg)
+
+---
+
+## 4. Q4 2026 User Access Review
+
+Simulated a manual quarterly User Access Review (UAR) covering **40 accounts** across Finance, HR, IT, and Unassigned services. Built in a spreadsheet because automated Access Reviews require paid Entra ID P2 / Identity Governance licenses.
+
+**Workbook:** [Open `4. Q4 2026 User Access Review` folder](4.%20Q4%202026%20User%20Access%20Review/)
+
+### Key Findings Summary
+- **Total Accounts Reviewed:** 40 (35 FTE, 4 Contractor, 1 Service/Orphan)
+- **Clean (No Issues):** 33 (82.5%)
+- **Flagged Accounts:** 7 (17.5%)
+- **Findings Breakdown:** 2 Stale Mover Access | 2 Expired Contractor | 1 Excessive Privilege | 1 Missing Justification | 1 Orphaned Account
+- **Risk Breakdown:** 3 Critical | 3 High | 1 Medium | 33 Low
+- **Required Actions:** 6 Remove | 1 Escalate | 0 Modify
+
+| Department | Total | Clean | Flagged |
+| :--- | :---: | :---: | :---: |
+| Finance | 12 | 10 | 2 |
+| HR | 12 | 9 | 3 |
+| IT | 15 | 14 | 1 |
+| Unassigned | 1 | 0 | 1 |
+
+### Workbook Tabs
+1. **`01_Executive_Summary`** — Dynamic `COUNTIF` / `COUNTIFS` rollups across findings, risk ratings, departments, and account types.
+2. **`02_Access_Review_Data`** — Full 40-account review log with dropdown validations, findings, risk ratings, decisions, action owners, and remediation rationales.
+3. **`03_Remediation_Tracker`** — Prioritized ticket register (`REM-001` to `REM-007`) mapped to SLAs (24 hours Critical, 48 hours High, 5 business days Medium) and status tracking.
+
+---
 
 ## Free-Tier Limits
 
