@@ -1,4 +1,4 @@
-# Kestrel Logistics Ltd. — Q4 2026 User Access Review (Simulated)
+# Kestrel Logistics Ltd. Q4 2026 User Access Review (Simulated)
 
 Simulated quarterly User Access Review (UAR) workbook covering **40 accounts** across Finance, HR, IT, and Unassigned services.
 
